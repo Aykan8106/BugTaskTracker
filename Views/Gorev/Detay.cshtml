@@ -1,0 +1,37 @@
+@model Gorev
+@{
+    ViewData["Baslik"] = "Görev Detay";
+}
+
+<h1>Görev Detayı</h1>
+
+<ul>
+    <li><strong>Id:</strong> @Model.Id</li>
+    <li><strong>Başlık:</strong> @Model.Baslik</li>
+    <li><strong>Açıklama:</strong> @Model.Aciklama</li>
+    <li><strong>Atanan Kişi:</strong> @Model.AtananKisi</li>
+    <li><strong>Oluşturma Tarihi:</strong> @Model.OlusturmaTarihi</li>
+    <li><strong>Tamamlanma Yüzdesi:</strong> %@Model.TamamlanmaYuzdesi</li>
+</ul>
+
+@if (Model is YazilimHatasi hata)
+{
+    <h3>Hataya Özgü Bilgiler</h3>
+    <ul>
+        <li><strong>Hata Seviyesi:</strong> @hata.HataSeviyesi</li>
+        <li><strong>Oluştuğu Ekran/Modül:</strong> @hata.HataOrtamiOlusanEkran</li>
+    </ul>
+}
+else if (Model is YeniOzellik ozellik)
+{
+    <h3>Özelliğe Özgü Bilgiler</h3>
+    <ul>
+        <li><strong>İlgili Modül:</strong> @ozellik.IlgiliModul</li>
+        <li><strong>Tahmini Süre:</strong> @ozellik.TahminiSureGun gün</li>
+    </ul>
+}
+
+<hr />
+<p><em>@Model.GorevOzetiYazdir()</em></p>
+
+<p><a asp-controller="Gorev" asp-action="Index">&larr; Listeye dön</a></p>

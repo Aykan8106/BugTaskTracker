@@ -1,0 +1,15 @@
+@{
+    ViewData["Baslik"] = "Gecikme Hesapla";
+}
+
+<h1>Görev Gecikme Hesaplama</h1>
+
+<form method="post" action="/Gorev/GecikmeHesapla">
+    <label>Planlanan Gün:</label>
+    <input type="number" name="planlananGun" required />
+    <br />
+    <label>Geçen Gün:</label>
+    <input type="number" name="gecenGun" required />
+    <br />
+    <button type="submit">Hesapla</button>
+</form>

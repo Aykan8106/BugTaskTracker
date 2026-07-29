@@ -1,0 +1,49 @@
+@model List<Gorev>
+@{
+    ViewData["Baslik"] = "Görev Listesi";
+}
+<h1>Görev Listesi</h1>
+
+<p>Toplam Görev: @ViewBag.ToplamGorevSayisi</p>
+
+<p>
+    Departmanlar:
+    @foreach (var dep in (string[])ViewBag.Departmanlar)
+    {
+        <span class="badge">@dep</span>
+    }
+</p>
+
+<table border="1" cellpadding="6">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Başlık</th>
+            <th>Tür</th>
+            <th>Atanan Kişi</th>
+            <th>Tamamlanma (%)</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var gorev in Model)
+        {
+            <tr>
+                <td>@gorev.Id</td>
+                <td>@gorev.Baslik</td>
+                <td>@(gorev is YazilimHatasi ? "Hata" : "Özellik")</td>
+                <td>@gorev.AtananKisi</td>
+                <td>@gorev.TamamlanmaYuzdesi</td>
+                <td>
+                    <a asp-controller="Gorev" asp-action="Detay" asp-route-id="@gorev.Id">Detay</a><td>
+                    <a asp-controller="Gorev" asp-action="Duzenle" asp-route-id="@gorev.Id">Düzenle</a> |
+                    <a asp-controller="Gorev" asp-action="Sil" asp-route-id="@gorev.Id"
+       onclick="return confirm('Bu görevi silmek istediğinize emin misiniz?')">Sil</a>
+</td>
+                </td>
+            </tr>
+        }
+        <p><a asp-controller="Gorev" asp-action="GecikmeHesapla">→ Görev Gecikme Hesaplama Aracı</a></p>
+        <p><a asp-controller="Gorev" asp-action="YeniGorev">→ Yeni Görev Ekle</a></p>
+    </tbody>
+</table>

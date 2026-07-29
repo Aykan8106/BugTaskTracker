@@ -1,0 +1,47 @@
+@model Gorev
+@{
+    ViewData["Baslik"] = "Görevi Düzenle";
+}
+
+<h1>Görevi Düzenle</h1>
+
+<form method="post" action="/Gorev/Duzenle/@Model.Id">
+    <label>Başlık:</label>
+    <input type="text" name="baslik" value="@Model.Baslik" required />
+    <br /><br />
+
+    <label>Açıklama:</label>
+    <input type="text" name="aciklama" value="@Model.Aciklama" required />
+    <br /><br />
+
+    <label>Atanan Kişi:</label>
+    <input type="text" name="atananKisi" value="@Model.AtananKisi" required />
+    <br /><br />
+
+    <label>Tamamlanma Yüzdesi:</label>
+    <input type="number" name="tamamlanmaYuzdesi" value="@Model.TamamlanmaYuzdesi" />
+    <br /><br />
+
+    @if (Model is YazilimHatasi hata)
+    {
+        <h3>Hataya Özgü Bilgiler</h3>
+        <label>Hata Seviyesi:</label>
+        <input type="text" name="hataSeviyesi" value="@hata.HataSeviyesi" />
+        <br /><br />
+        <label>Oluştuğu Ekran/Modül:</label>
+        <input type="text" name="hataOrtami" value="@hata.HataOrtamiOlusanEkran" />
+        <br /><br />
+    }
+    else if (Model is YeniOzellik ozellik)
+    {
+        <h3>Özelliğe Özgü Bilgiler</h3>
+        <label>İlgili Modül:</label>
+        <input type="text" name="ilgiliModul" value="@ozellik.IlgiliModul" />
+        <br /><br />
+        <label>Tahmini Süre (gün):</label>
+        <input type="number" name="tahminiSureGun" value="@ozellik.TahminiSureGun" />
+        <br /><br />
+    }
+
+    <button type="submit">Güncelle</button>
+</form>
